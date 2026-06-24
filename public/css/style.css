@@ -1,0 +1,753 @@
+/* ==========================================================================
+   AGRODATASYNC CORE STYLESHEET
+   Включає повну адаптивність, змінні, сітки та анімації
+   ========================================================================== */
+
+/* --- 1. CSS Змінні (Theme Variables) --- */
+:root {
+    /* Кольорова палітра Sidebar (як у версії 2) */
+    --side-bg: #1a1c23;
+    --side-hover: #2d303e;
+    --side-text: #9ca3af;
+    --side-text-active: #ffffff;
+    
+    /* Акцентні кольори */
+    --accent: #10b981;        /* Зелений акцент */
+    --accent-dark: #059669;   /* Темно-зелений (hover) */
+    --accent-light: #d1fae5;  /* Світло-зелений (background) */
+    
+    /* Основні кольори UI */
+    --main-bg: #f3f4f6;       /* Фон робочої області */
+    --card-bg: #ffffff;       /* Фон карток/модалок */
+    --text-dark: #111827;     /* Основний текст */
+    --text-light: #6b7280;    /* Вторинний текст */
+    
+    /* Додаткові кольори (статуси) */
+    --border: #e5e7eb;
+    --danger: #ef4444;
+    --danger-hover: #dc2626;
+    --warning: #f59e0b;
+    --info: #3b82f6;
+    
+    /* Тіні та радіуси */
+    --shadow-sm: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+    --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+    --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+    --radius-sm: 6px;
+    --radius-md: 8px;
+    --radius-lg: 12px;
+    
+    /* Анімації */
+    --transition-fast: 0.15s ease-in-out;
+    --transition-normal: 0.3s ease-in-out;
+}
+
+/* --- 2. Скидання стилів (Reset) --- */
+*, *::before, *::after {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Inter', system-ui, -apple-system, sans-serif;
+    background-color: var(--main-bg);
+    color: var(--text-dark);
+    height: 100vh;
+    overflow: hidden;
+    line-height: 1.5;
+    -webkit-font-smoothing: antialiased;
+}
+
+/* --- 3. Глобальний Макет (Layout Structure) --- */
+.app-layout {
+    display: flex;
+    height: 100vh;
+    width: 100vw;
+}
+
+/* --- 4. Бічна Панель (Sidebar) --- */
+.sidebar {
+    width: 280px;
+    background: var(--side-bg);
+    color: var(--side-text-active);
+    display: flex;
+    flex-direction: column;
+    flex-shrink: 0;
+    box-shadow: 4px 0 10px rgba(0,0,0,0.05);
+    z-index: 50;
+}
+
+.brand {
+    padding: 24px;
+    font-size: 1.5rem;
+    font-weight: 800;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+    background: rgba(0,0,0,0.1);
+}
+
+.brand i { color: var(--accent); font-size: 1.6rem; }
+.brand span span { color: var(--accent); font-weight: 400; }
+
+.nav-scroll {
+    flex: 1;
+    overflow-y: auto;
+    padding: 15px 0;
+}
+
+/* Кастомний скролбар для сайдбару */
+.nav-scroll::-webkit-scrollbar { width: 5px; }
+.nav-scroll::-webkit-scrollbar-track { background: transparent; }
+.nav-scroll::-webkit-scrollbar-thumb { background: var(--side-hover); border-radius: 10px; }
+
+.nav-label {
+    padding: 20px 24px 8px;
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    color: var(--side-text);
+    letter-spacing: 1.2px;
+    font-weight: 600;
+}
+
+.main-nav ul { list-style: none; }
+
+.nav-link {
+    padding: 12px 24px;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    cursor: pointer;
+    transition: var(--transition-normal);
+    color: var(--side-text);
+    font-size: 0.95rem;
+    border-left: 3px solid transparent;
+}
+
+.nav-link:hover {
+    background: var(--side-hover);
+    color: var(--side-text-active);
+}
+
+.nav-link.active {
+    background: rgba(16, 185, 129, 0.1);
+    color: var(--accent);
+    border-left-color: var(--accent);
+    font-weight: 500;
+}
+
+.nav-link i { 
+    width: 20px; 
+    text-align: center; 
+    font-size: 1.1rem; 
+}
+
+.highlight-link {
+    background: rgba(59, 130, 246, 0.05);
+    color: #60a5fa;
+    border-left-color: transparent;
+}
+.highlight-link:hover { background: rgba(59, 130, 246, 0.1); color: #93c5fd; }
+.highlight-link i { color: #3b82f6; }
+.highlight-link.active { border-left-color: #3b82f6; color: #3b82f6; }
+
+.sidebar-footer {
+    padding: 20px 24px;
+    border-top: 1px solid rgba(255, 255, 255, 0.05);
+    font-size: 0.8rem;
+    color: var(--side-text);
+    text-align: center;
+    background: rgba(0,0,0,0.1);
+}
+
+/* --- 5. Робоча Область (Workspace & Top Nav) --- */
+.workspace {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    position: relative;
+}
+
+.top-nav {
+    height: 70px;
+    background: var(--card-bg);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 32px;
+    border-bottom: 1px solid var(--border);
+    box-shadow: 0 2px 4px rgba(0,0,0,0.02);
+    z-index: 40;
+}
+
+.breadcrumb {
+    font-size: 0.95rem;
+    color: var(--text-light);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.current-path {
+    font-weight: 600;
+    color: var(--text-dark);
+}
+
+.actions {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+}
+
+.search-wrapper {
+    position: relative;
+    display: flex;
+    align-items: center;
+}
+
+.search-wrapper i {
+    position: absolute;
+    left: 14px;
+    color: var(--text-light);
+    font-size: 0.9rem;
+}
+
+.search-wrapper input {
+    padding: 10px 16px 10px 40px;
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    width: 260px;
+    outline: none;
+    transition: width var(--transition-normal), border-color var(--transition-fast);
+    font-size: 0.9rem;
+    background: var(--main-bg);
+}
+
+.search-wrapper input:focus {
+    width: 360px;
+    border-color: var(--accent);
+    background: var(--card-bg);
+    box-shadow: 0 0 0 3px var(--accent-light);
+}
+
+.btn-icon {
+    background: none;
+    border: none;
+    color: var(--text-light);
+    font-size: 1.2rem;
+    cursor: pointer;
+    position: relative;
+    transition: color var(--transition-fast);
+    padding: 8px;
+    border-radius: 50%;
+}
+
+.btn-icon:hover {
+    color: var(--text-dark);
+    background: var(--main-bg);
+}
+
+.badge-indicator {
+    position: absolute;
+    top: 4px;
+    right: 4px;
+    background: var(--danger);
+    color: white;
+    font-size: 0.6rem;
+    font-weight: bold;
+    padding: 2px 5px;
+    border-radius: 10px;
+    border: 2px solid var(--card-bg);
+}
+
+/* --- 6. Контент Сторінки (Content Area) --- */
+.view-content {
+    padding: 32px;
+    overflow-y: auto;
+    flex: 1;
+}
+
+/* Скролбар для контенту */
+.view-content::-webkit-scrollbar { width: 8px; }
+.view-content::-webkit-scrollbar-track { background: var(--main-bg); }
+.view-content::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 4px; }
+.view-content::-webkit-scrollbar-thumb:hover { background: #94a3b8; }
+
+.view-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    margin-bottom: 28px;
+}
+
+.title-group h1 {
+    font-size: 1.8rem;
+    font-weight: 700;
+    color: var(--text-dark);
+    margin-bottom: 6px;
+    letter-spacing: -0.5px;
+}
+
+.title-group p {
+    color: var(--text-light);
+    font-size: 0.95rem;
+}
+
+.view-controls {
+    display: flex;
+    gap: 12px;
+}
+
+/* --- 7. Кнопки (Buttons) --- */
+.btn-main {
+    background: var(--accent);
+    color: white;
+    border: none;
+    padding: 10px 20px;
+    border-radius: var(--radius-md);
+    font-weight: 600;
+    font-size: 0.95rem;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    transition: var(--transition-fast);
+    box-shadow: var(--shadow-sm);
+}
+
+.btn-main:hover {
+    background: var(--accent-dark);
+    transform: translateY(-1px);
+    box-shadow: var(--shadow-md);
+}
+
+.btn-main:active { transform: translateY(0); }
+
+.btn-outline {
+    background: var(--card-bg);
+    color: var(--text-dark);
+    border: 1px solid var(--border);
+    padding: 10px 20px;
+    border-radius: var(--radius-md);
+    font-weight: 500;
+    font-size: 0.95rem;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    transition: var(--transition-fast);
+}
+
+.btn-outline:hover {
+    background: var(--main-bg);
+    border-color: #d1d5db;
+}
+
+/* --- 8. Розділ: Формули та Калькулятори --- */
+.calc-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+    gap: 24px;
+}
+
+.calc-card {
+    background: var(--card-bg);
+    border-radius: var(--radius-lg);
+    padding: 28px;
+    box-shadow: var(--shadow-md);
+    border: 1px solid var(--border);
+    transition: transform var(--transition-normal);
+}
+
+.calc-card:hover { transform: translateY(-3px); }
+
+.calc-header {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 20px;
+    padding-bottom: 15px;
+    border-bottom: 1px solid var(--border);
+}
+
+.calc-header i {
+    font-size: 1.5rem;
+    color: var(--accent);
+    background: var(--accent-light);
+    padding: 10px;
+    border-radius: var(--radius-md);
+}
+
+.calc-header h3 {
+    font-size: 1.1rem;
+    color: var(--text-dark);
+}
+
+.formula-box {
+    background: #f8fafc;
+    border: 1px dashed #cbd5e1;
+    padding: 12px 15px;
+    border-radius: var(--radius-md);
+    font-family: 'Courier New', Courier, monospace;
+    font-size: 0.9rem;
+    color: #475569;
+    margin-bottom: 20px;
+    text-align: center;
+}
+
+.calc-body {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.calc-input-group label {
+    display: block;
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: var(--text-light);
+    margin-bottom: 6px;
+}
+
+.calc-input-group input {
+    width: 100%;
+    padding: 10px 12px;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    font-size: 1rem;
+    outline: none;
+    transition: border-color var(--transition-fast);
+}
+
+.calc-input-group input:focus { border-color: var(--accent); }
+
+.calc-result {
+    margin-top: 10px;
+    background: var(--accent-light);
+    padding: 16px;
+    border-radius: var(--radius-md);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.calc-result-label { font-size: 0.9rem; font-weight: 600; color: var(--accent-dark); }
+.calc-result-value { font-size: 1.5rem; font-weight: 800; color: var(--accent-dark); }
+
+/* --- 9. Таблиці (Tables) --- */
+.card {
+    background: var(--card-bg);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-md);
+    border: 1px solid var(--border);
+    overflow: hidden;
+}
+
+.table-scroll-container {
+    width: 100%;
+    overflow-x: auto;
+}
+
+table {
+    width: 100%;
+    border-collapse: separate;
+    border-spacing: 0;
+    text-align: left;
+}
+
+th {
+    background: #f9fafb;
+    padding: 16px 24px;
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    color: var(--text-light);
+    font-weight: 600;
+    letter-spacing: 0.05em;
+    border-bottom: 1px solid var(--border);
+    white-space: nowrap;
+}
+
+td {
+    padding: 16px 24px;
+    border-bottom: 1px solid var(--border);
+    font-size: 0.95rem;
+    color: var(--text-dark);
+    vertical-align: middle;
+}
+
+tr:last-child td { border-bottom: none; }
+tr:hover td { background-color: #f8fafc; }
+
+/* Статуси та бейджі в таблиці */
+.badge {
+    display: inline-block;
+    padding: 4px 10px;
+    border-radius: 20px;
+    font-size: 0.75rem;
+    font-weight: 600;
+    text-transform: lowercase;
+}
+
+.badge-admin { background: #fee2e2; color: #991b1b; }
+.badge-manager { background: #dbeafe; color: #1e40af; }
+.badge-worker { background: #e0e7ff; color: #3730a3; }
+.badge-agronomist { background: #d1fae5; color: #065f46; }
+
+.action-btns {
+    display: flex;
+    gap: 8px;
+}
+
+.btn-edit, .btn-del {
+    background: var(--main-bg);
+    border: 1px solid var(--border);
+    width: 32px;
+    height: 32px;
+    border-radius: var(--radius-sm);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: var(--transition-fast);
+}
+
+.btn-edit { color: var(--info); }
+.btn-edit:hover { background: var(--info); color: white; border-color: var(--info); }
+
+.btn-del { color: var(--danger); }
+.btn-del:hover { background: var(--danger); color: white; border-color: var(--danger); }
+
+/* --- 10. Порожній стан (Empty State) --- */
+.empty-state {
+    padding: 60px 20px;
+    text-align: center;
+    background: var(--card-bg);
+}
+
+.empty-state-icon {
+    font-size: 3.5rem;
+    color: #cbd5e1;
+    margin-bottom: 20px;
+}
+
+.empty-state h3 {
+    font-size: 1.2rem;
+    color: var(--text-dark);
+    margin-bottom: 8px;
+}
+
+.empty-state p {
+    color: var(--text-light);
+    margin-bottom: 24px;
+    font-size: 0.95rem;
+}
+
+.empty-state-btn { margin: 0 auto; }
+
+/* --- 11. Модальні Вікна (Modals) --- */
+.modal {
+    display: none;
+    position: fixed;
+    top: 0; left: 0;
+    width: 100vw; height: 100vh;
+    background: rgba(17, 24, 39, 0.6);
+    backdrop-filter: blur(4px);
+    z-index: 1000;
+    overflow-y: auto;
+    padding: 40px 20px;
+}
+
+.modal-dialog {
+    max-width: 650px;
+    margin: 0 auto;
+    position: relative;
+}
+
+.modal-content {
+    background: var(--card-bg);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-lg);
+    animation: slideDown 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+    overflow: hidden;
+}
+
+@keyframes slideDown {
+    from { opacity: 0; transform: translateY(-40px) scale(0.98); }
+    to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+.modal-header {
+    padding: 24px 32px;
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: #f8fafc;
+}
+
+.modal-title-wrapper {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.modal-title-wrapper i { color: var(--accent); font-size: 1.2rem; }
+.modal-title-wrapper h3 { font-size: 1.25rem; font-weight: 700; color: var(--text-dark); }
+
+.close-btn {
+    background: transparent;
+    border: none;
+    font-size: 1.8rem;
+    line-height: 1;
+    color: var(--text-light);
+    cursor: pointer;
+    transition: color var(--transition-fast);
+}
+
+.close-btn:hover { color: var(--danger); }
+
+.modal-body { padding: 32px; }
+
+.grid-form {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+}
+
+/* Якщо поле має розтягнутись на 2 колонки */
+.form-group.full-width { grid-column: 1 / -1; }
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.form-group label {
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: var(--text-dark);
+}
+
+.form-group input, .form-group select, .form-group textarea {
+    padding: 10px 14px;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    font-size: 0.95rem;
+    font-family: inherit;
+    outline: none;
+    transition: border-color var(--transition-fast), box-shadow var(--transition-fast);
+}
+
+.form-group input:focus, .form-group select:focus {
+    border-color: var(--accent);
+    box-shadow: 0 0 0 3px var(--accent-light);
+}
+
+.form-group input[readonly] {
+    background: #f1f5f9;
+    color: var(--text-light);
+    cursor: not-allowed;
+}
+
+.form-info-alert {
+    margin-top: 24px;
+    padding: 12px 16px;
+    background: #eff6ff;
+    border-left: 4px solid var(--info);
+    border-radius: var(--radius-sm);
+    display: flex;
+    gap: 12px;
+    align-items: flex-start;
+}
+
+.form-info-alert i { color: var(--info); margin-top: 3px; }
+.form-info-alert p { font-size: 0.85rem; color: #1e3a8a; }
+
+.modal-footer {
+    padding: 20px 32px;
+    border-top: 1px solid var(--border);
+    display: flex;
+    justify-content: flex-end;
+    gap: 12px;
+    background: #f8fafc;
+}
+
+.btn-ghost {
+    background: transparent;
+    border: 1px solid transparent;
+    padding: 10px 20px;
+    border-radius: var(--radius-md);
+    color: var(--text-light);
+    font-weight: 500;
+    cursor: pointer;
+    transition: var(--transition-fast);
+}
+
+.btn-ghost:hover {
+    background: var(--border);
+    color: var(--text-dark);
+}
+
+.btn-submit {
+    background: var(--accent);
+    color: white;
+    border: none;
+    padding: 10px 24px;
+    border-radius: var(--radius-md);
+    font-weight: 600;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    transition: var(--transition-fast);
+}
+
+.btn-submit:hover { background: var(--accent-dark); }
+
+/* --- 12. Система Сповіщень (Toasts) --- */
+.toast-container {
+    position: fixed;
+    bottom: 30px;
+    right: 30px;
+    z-index: 9999;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.toast {
+    background: var(--card-bg);
+    color: var(--text-dark);
+    padding: 16px 20px;
+    border-radius: var(--radius-md);
+    box-shadow: var(--shadow-lg);
+    border-left: 5px solid var(--accent);
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    min-width: 300px;
+    animation: slideInRight 0.4s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.toast.toast-danger { border-left-color: var(--danger); }
+.toast.toast-danger i { color: var(--danger); }
+.toast i { color: var(--accent); font-size: 1.2rem; }
+
+@keyframes slideInRight {
+    from { transform: translateX(120%); opacity: 0; }
+    to { transform: translateX(0); opacity: 1; }
+}
+
+@keyframes fadeOut {
+    from { transform: translateX(0); opacity: 1; }
+    to { transform: translateX(100%); opacity: 0; }
+}
+
+/* Утиліти */
+.hidden { display: none !important; }
+
+
